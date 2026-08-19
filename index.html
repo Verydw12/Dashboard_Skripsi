@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Statistik Kabupaten Sleman</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER */
+    .header-main {
+      background: linear-gradient(135deg, #033d94 0%, #05357c 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo-container img { width: 65px; height: 65px; object-fit: contain; }
+    .header-title { font-size: 2.2rem; font-weight: 700; margin: 0; }
+    .header-subtitle { font-size: 1.1rem; margin: 5px 0; opacity: 0.95; }
+    .header-department { font-size: 0.95rem; margin: 0; opacity: 0.9; }
+
+    /* Tombol Sumber Data */
+    .btn-sumber {
+      background-color: #ffcc00;
+      color: #003366 !important;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      margin-left: auto;      /* dorong ke kanan */
+      align-self: center;     /* biar sejajar vertikal */
+    }
+    .btn-sumber:hover {
+      background-color: #ffdb4d;
+      color: #002244 !important;
+    }
+
+    /* NAVIGATION */
+    .nav-section {
+      background: #0961c0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;  /* cegah turun ke bawah */
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      gap: 10px;          /* jarak antar menu */
+    }
+    .nav-links li { margin: 0; }
+    .nav-links a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;  /* cegah teks panjang turun */
+      font-size: 15px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.1);
+      border-bottom-color: #ffc107;
+    }
+
+    /* DASHBOARD */
+    .dashboard-content { padding: 20px 0; }
+    .tab-content {
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .tab-pane { min-height: 80vh; position: relative; }
+    /* Responsive Tableau */
+.viz-container {
+  position: relative;
+  width: 100%;
+  padding-top: 60%;   /* 16:9 ratio, bisa diganti misal 75% untuk 4:3 */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.viz-frame {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+    /* FOOTER */
+    footer {
+      margin-top: 50px;
+      padding: 25px;
+      background: linear-gradient(135deg, #0d6efd 0%, #084298 100%);
+      color: white;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .header-content { flex-direction: column; align-items: flex-start; }
+      .btn-sumber { margin-left: 0; margin-top: 10px; }
+      .nav-menu { flex-direction: column; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header-main">
+    <div class="container-fluid">
+      <div class="header-content">
+        <div class="header-text">
+          <h1 class="header-title">Analisis Aksesibilitas dan Kesesuaian Lokasi Fasilitas Pendidikan SMA/Sederajat</h1>
+          <p class="header-subtitle">Studi Kasus - Provinsi Daerah Istimewa Yogyakarta</p>
+        </div>
+        <a href="https://slemankab.bps.go.id/" target="_blank" class="btn-sumber">Sumber Data</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-section">
+    <div class="container-fluid">
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#kependudukan" class="nav-menu-link active" data-url="https://public.tableau.com/views/peta1_17870740113460/Dashboard1?:showVizHome=no&:embed=true&:toolbar=no">Indeks Aksesibilitas </a></li>
+          <li><a href="#kemiskinan" class="nav-menu-link" data-url="https://public.tableau.com/views/peta2_17870754258960/Dashboard2?:showVizHome=no&:embed=true&:toolbar=no"> Kesesuaian Lokasi </a></li>
+          <li><a href="#pertanian" class="nav-menu-link" data-url="https://public.tableau.com/views/peta3_17870755899590/Dashboard3?:showVizHome=no&:embed=true&:toolbar=no"> Prioritas Pembangunan </a></li>
+          <li><a href="#gini" class="nav-menu-link" data-url="https://public.tableau.com/views/peta3_17870755899590/Dashboard3?:showVizHome=no&:embed=true&:toolbar=no"> Data Hasil Penelitian </a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTENT -->
+  <div class="container-fluid dashboard-content">
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="kependudukan" role="tabpanel"><div class="viz-container" id="viz-kependudukan"></div></div>
+      <div class="tab-pane fade" id="kemiskinan" role="tabpanel"><div class="viz-container" id="viz-kemiskinan"></div></div>
+      <div class="tab-pane fade" id="pertanian" role="tabpanel"><div class="viz-container" id="viz-pertanian"></div></div>
+      <div class="tab-pane fade" id="gini" role="tabpanel"><div class="viz-container" id="viz-gini"></div></div>
+      <div class="tab-pane fade" id="ipm" role="tabpanel"><div class="viz-container" id="viz-ipm"></div></div>
+      <div class="tab-pane fade" id="ketenagakerjaan" role="tabpanel"><div class="viz-container" id="viz-ketenagakerjaan"></div></div>
+      <div class="tab-pane fade" id="ekonomi" role="tabpanel"><div class="viz-container" id="viz-ekonomi"></div></div>
+      <div class="tab-pane fade" id="pdrb" role="tabpanel"><div class="viz-container" id="viz-pdrb"></div></div>
+      <div class="tab-pane fade" id="akomodasi" role="tabpanel"><div class="viz-container" id="viz-akomodasi"></div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Politeknik Statistika STIS - Dashboard Analisis Aksesibilitas dan Kesesuaian Lokasi Fasilitas Pendidikan SMA/Sederajat Di DIY
+  </footer>
+
+  <!-- SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // load first active viz
+      let firstActive = document.querySelector(".nav-menu-link.active");
+      if(firstActive) {
+        loadViz(firstActive);
+      }
+
+      // handle clicks
+      document.querySelectorAll(".nav-menu-link").forEach(link => {
+        link.addEventListener("click", function(e) {
+          e.preventDefault();
+          document.querySelectorAll(".nav-menu-link").forEach(l => l.classList.remove("active"));
+          this.classList.add("active");
+          document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("show","active"));
+          let targetId = this.getAttribute("href").substring(1);
+          document.getElementById(targetId).classList.add("show","active");
+          loadViz(this);
+        });
+      });
+    });
+
+    function loadViz(link) {
+      let targetId = link.getAttribute("href").substring(1);
+      let url = link.dataset.url;
+      let container = document.getElementById("viz-" + targetId);
+      if(container && !container.innerHTML.trim()) {
+        container.innerHTML = `<iframe src="${url}" class="viz-frame"></iframe>`;
+      }
+    }
+  </script>
+</body>
+</html>
